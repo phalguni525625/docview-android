@@ -1,0 +1,34 @@
+# Android
+*.apk
+*.aab
+
+# Gradle
+.build/
+.gradle/
+
+# Local SDK configuration (do not commit secrets/paths)
+local.properties
+
+# The Gradle wrapper JAR and properties are committed intentionally
+# so builds work without a locally installed Gradle.
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Signing
+*.jks
+*.keystore
+*.key
+*.pk8
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logcat.txt
+screenshot.png

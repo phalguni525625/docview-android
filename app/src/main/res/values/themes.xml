@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.DocView" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#3A7BD5</item>
+        <item name="android:colorPrimaryDark">#2E5FA8</item>
+        <item name="android:colorBackground">#FFFFFF</item>
+        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="android:textColorPrimary">#000000</item>
+        <item name="android:textColorSecondary">#33000000</item>
+    </style>
+</resources>
