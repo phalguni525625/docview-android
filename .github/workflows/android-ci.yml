@@ -44,6 +44,7 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: >
+            rm -rf "$HOME/.gradle/wrapper/dists/*";
             set +e;
             ./gradlew lintDebug testDebugUnitTest connectedDebugAndroidTest assembleDebug --continue;
             gradle_exit=$?;
