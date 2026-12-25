@@ -44,9 +44,12 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: >
+            set +e;
             ./gradlew lintDebug testDebugUnitTest connectedDebugAndroidTest assembleDebug --continue;
+            gradle_exit=$?;
             adb logcat -d > logcat.txt 2>/dev/null || true;
-            adb shell screencap -p /sdcard/docview-screenshot.png 2>/dev/null && adb pull /sdcard/docview-screenshot.png screenshot.png || true
+            adb shell screencap -p /sdcard/docview-screenshot.png 2>/dev/null && adb pull /sdcard/docview-screenshot.png screenshot.png || true;
+            exit $gradle_exit
 
       - name: Upload test reports
         if: always()
