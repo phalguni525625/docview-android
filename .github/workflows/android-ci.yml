@@ -43,8 +43,6 @@ jobs:
           test "$GRADLE_VERSION" = "8.11.1" || { echo "::error ::Expected Gradle 8.11.1, got '$GRADLE_VERSION'"; exit 1; }
           echo "Gradle version verified: $GRADLE_VERSION"
 
-      - name: Gradle setup and cache
-
       - name: Build, unit tests, lint and emulator UI tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -55,7 +53,6 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
-            rm -rf $HOME/.gradle/wrapper/dists/*;
             set +e;
             ./gradlew lintDebug testDebugUnitTest connectedDebugAndroidTest assembleDebug --continue;
             gradle_exit=$?;
