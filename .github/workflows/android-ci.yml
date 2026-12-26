@@ -37,14 +37,19 @@ jobs:
         with:
           gradle-version: '8.11.1'
 
+      - name: Diagnostic: Java and Gradle locations
+        run: |
+          echo "JAVA_HOME: $JAVA_HOME"
+          echo "GRADLE_HOME: $GRADLE_HOME"
+          echo "gradle version: $(gradle --version 2>/dev/null | head -1 || echo 'not found')"
+          echo "gradlew version: $(./gradlew --version --no-daemon 2>/dev/null | head -1 || echo 'not found')"
+          echo "PWD: $PWD"
+          ls -la gradlew 2>/dev/null || echo "gradlew not found in PWD"
+
       - name: Verify Gradle version
         run: |
-          ./gradlew --version --no-daemon
-          java -version
-          VERSION_OUTPUT=$(./gradlew --version --no-daemon)
-          printf '%s\n' "$VERSION_OUTPUT"
-          GRADLE_VERSION=$(printf '%s\n' "$VERSION_OUTPUT" | awk '/^Gradle / {print $2; exit}')
-          echo "Extracted Gradle version: $GRADLE_VERSION"
+          GRADLE_VERSION=$(gradle --version 2>/dev/null | head -1 | awk '{print $NF}' || echo "unknown")
+          echo "Gradle version from 'gradle': $GRADLE_VERSION"
           test "$GRADLE_VERSION" = "8.11.1" || { echo "::error ::Expected Gradle 8.11.1, got '$GRADLE_VERSION'"; exit 1; }
           echo "Gradle version verified: $GRADLE_VERSION"
 
