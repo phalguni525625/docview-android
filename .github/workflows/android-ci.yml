@@ -42,7 +42,6 @@ jobs:
           echo "JAVA_HOME: $JAVA_HOME"
           echo "GRADLE_HOME: $GRADLE_HOME"
           echo "gradle version: $(gradle --version 2>/dev/null | head -1 || echo 'not found')"
-          echo "gradlew version: $(./gradlew --version --no-daemon 2>/dev/null | head -1 || echo 'not found')"
           echo "PWD: $PWD"
           ls -la gradlew 2>/dev/null || echo "gradlew not found in PWD"
 
@@ -64,7 +63,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
             set +e;
-            ./gradlew lintDebug testDebugUnitTest connectedDebugAndroidTest assembleDebug --continue;
+            gradle lintDebug testDebugUnitTest connectedDebugAndroidTest assembleDebug --continue;
             gradle_exit=$?;
             adb logcat -d > logcat.txt 2>/dev/null || true;
             adb shell screencap -p /sdcard/docview-screenshot.png 2>/dev/null && adb pull /sdcard/docview-screenshot.png screenshot.png || true;
