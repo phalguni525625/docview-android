@@ -122,7 +122,10 @@ fun DocumentListScreen(
 @Composable
 private fun DocumentRow(doc: RecentDocument, viewModel: DocumentListViewModel, scope: androidx.compose.runtime.CoroutineScope) {
     val context = LocalContext.current
-    val uri = Uri.parse(doc.uri)
+    val uri: Uri = when (doc.uri) {
+        is android.net.Uri -> doc.uri
+        else -> Uri.parse(doc.uri)
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()

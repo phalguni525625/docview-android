@@ -43,8 +43,18 @@ fun DocumentViewerScreen(uri: Uri) {
         is ViewerUiState.Content -> when (s.info.kind) {
             Kind.PDF -> PdfContent(s, viewModel)
             Kind.TEXT, Kind.MARKDOWN -> TextContent(s.text ?: "", s.info.displayName)
-            Kind.IMAGE -> ImageContent(s.uri, s.info.displayName, viewModel)
-            else -> UnsupportedScreen(s.info)
+            Kind.IMAGE -> ImageContent(s.uri, s.info.displayName, s.zoom, viewModel)
+            else -> {
+                val intent = Intent(Intent.ACTION_VIEW)
+                    .setData(s.uri)
+                    .setType(s.info.mimeType ?: "*/*")
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                if (activity?.packageManager?.resolveActivity(intent) != null) {
+                    activity?.startActivity(intent)
+                } else {
+                    UnsupportedScreen(s.info)
+                }
+            }
         }
     }
 }
@@ -153,9 +163,7 @@ fun TextContent(text: String, displayName: String) {
 }
 
 @Composable
-fun ImageContent(uri: Uri, displayName: String, viewModel: DocumentViewerViewModel) {
-    val content = viewModel.uiState.value as? ViewerUiState.Content
-    val zoom = content?.zoom ?: 1f
+fun ImageContent(uri: Uri, displayName: String, zoom: Float, viewModel: DocumentViewerViewModel) {
     Column(Modifier.fillMaxSize()) {
         Text(
             text = displayName,
