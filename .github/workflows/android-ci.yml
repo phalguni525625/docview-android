@@ -29,20 +29,21 @@ jobs:
       - name: Setup Gradle 8.11.1
         uses: gradle/actions/setup-gradle@v4
         with:
-          distribution-name: 'Gradle 8.11.1'
+          gradle-version: '8.11.1'
 
       - name: Verify Gradle version
         run: |
-          ./gradlew --version --no-daemon | head -1
-          GRADLE_VERSION=$(./gradlew --version --no-daemon | head -1 | grep -o '[0-9]\.[0-9]\.[0-9]' || echo "unknown")
-          if [ "$GRADLE_VERSION" != "8.11.1" ]; then
-            echo "::error ::Gradle version is $GRADLE_VERSION, expected 8.11.1"
-            exit 1
-          fi
+          VERSION_OUTPUT=$(./gradlew --version --no-daemon)
+          printf '%s\n' "$VERSION_OUTPUT"
+          GRADLE_VERSION=$(printf '%s\n' "$VERSION_OUTPUT" | awk '/^Gradle / {print $2; exit}')
+          echo "Full Gradle version output:"
+          echo "$VERSION_OUTPUT"
+          echo ""
+          echo "Extracted Gradle version: $GRADLE_VERSION"
+          test "$GRADLE_VERSION" = "8.11.1" || { echo "::error ::Expected Gradle 8.11.1, got '$GRADLE_VERSION'"; exit 1; }
           echo "Gradle version verified: $GRADLE_VERSION"
 
       - name: Gradle setup and cache
-        uses: gradle/actions/setup-gradle@v4
 
       - name: Build, unit tests, lint and emulator UI tests
         uses: reactivecircus/android-emulator-runner@v2
